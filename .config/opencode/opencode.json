@@ -85,6 +85,11 @@
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     {
       "action": "external_directory",
+      "resource": "/nix/store/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
       "resource": "/tmp/opencode",
       "effect": "allow"
     },
