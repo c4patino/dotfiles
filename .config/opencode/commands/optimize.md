@@ -21,6 +21,7 @@ Analyze the specified files or directories for improvements.
 ## Report
 
 Structure findings by priority and include file:line references with concrete recommendations:
+
 - **Critical**: Security vulnerabilities and performance bottlenecks that need immediate attention
 - **Important**: Significant improvements and edge cases to handle
 - **Nice to have**: Code quality improvements and minor optimizations

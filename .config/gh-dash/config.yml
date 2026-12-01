@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=https://gh-dash.dev/schema.json
+
 defaults:
   view: prs
   preview:
@@ -51,52 +53,52 @@ repoPaths:
 
 keybindings:
   universal:
-  - key: g
-    name: lazygit
-    command: |
-      cd {{.RepoPath}}; lazygit
+    - key: g
+      name: lazygit
+      command: |
+        cd {{.RepoPath}}; lazygit
   prs:
-  - key: C
-    name: code review
-    command: |
-      cd {{.RepoPath}}; tuicr pr {{.PrNumber}}
+    - key: C
+      name: code review
+      command: |
+        cd {{.RepoPath}}; tuicr pr {{.PrNumber}}
 
 prSections:
-- title: ready
-  filters: is:open author:@me -draft:true
-- title: drafts
-  filters: is:open author:@me draft:true
-- title: to review
-  filters: is:open -author:@me -draft:true
-- title: merged
-  filters: is:pr is:merged author:@me
+  - title: ready
+    filters: is:open author:@me -draft:true
+  - title: drafts
+    filters: is:open author:@me draft:true
+  - title: to review
+    filters: is:open -author:@me -draft:true
+  - title: merged
+    filters: is:pr is:merged author:@me
 repo:
   branchesRefetchIntervalSeconds: 30
   prsRefetchIntervalSeconds: 60
 issuesSections:
-- title: my open
-  filters: is:open author:@me
-- title: assigned
-  filters: is:open assignee:@me
-- title: involved
-  filters: is:open involves:@me -author:@me
+  - title: my open
+    filters: is:open author:@me
+  - title: assigned
+    filters: is:open assignee:@me
+  - title: involved
+    filters: is:open involves:@me -author:@me
 notificationsSections:
-- title: all
-  filters: ''
-- title: created
-  filters: reason:author
-- title: participating
-  filters: reason:participating
-- title: mentioned
-  filters: reason:mention
-- title: review requested
-  filters: reason:review-requested
-- title: assigned
-  filters: reason:assign
-- title: subscribed
-  filters: reason:subscribed
-- title: team mentioned
-  filters: reason:team-mention
+  - title: all
+    filters: ""
+  - title: created
+    filters: reason:author
+  - title: participating
+    filters: reason:participating
+  - title: mentioned
+    filters: reason:mention
+  - title: review requested
+    filters: reason:review-requested
+  - title: assigned
+    filters: reason:assign
+  - title: subscribed
+    filters: reason:subscribed
+  - title: team mentioned
+    filters: reason:team-mention
 
 pager:
   diff: delta --side-by-side
@@ -109,15 +111,15 @@ theme:
       compact: true
   colors:
     text:
-      primary: '#c0caf5'
-      secondary: '#a9b1d6'
-      inverted: '#1a1b26'
-      faint: '#565f89'
-      warning: '#f7768e'
-      success: '#9ece6a'
+      primary: "#c0caf5"
+      secondary: "#a9b1d6"
+      inverted: "#1a1b26"
+      faint: "#565f89"
+      warning: "#f7768e"
+      success: "#9ece6a"
     background:
-      selected: '#292e42'
+      selected: "#292e42"
     border:
-      primary: '#7aa2f7'
-      secondary: '#565f89'
-      faint: '#16161e'
+      primary: "#7aa2f7"
+      secondary: "#565f89"
+      faint: "#16161e"

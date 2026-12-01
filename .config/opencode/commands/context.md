@@ -21,6 +21,7 @@ Analyze the project to understand its structure, purpose, technology stack, and 
 ## Report
 
 Provide a concise summary covering:
+
 - Project name and purpose
 - Technology stack (language, framework, build tools, package manager)
 - Directory structure overview

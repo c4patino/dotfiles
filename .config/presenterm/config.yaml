@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mfontanini/presenterm/master/config-file-schema.json
+#
 defaults:
   theme: tokyonight-night
 snippet:
@@ -7,8 +9,8 @@ snippet:
     enable: true
 options:
   auto_render_languages:
-    - d2
-    - mermaid
-    - latex
+    - D2
+    - Latex
+    - Mermaid
   command_prefix: "cmd:"
   strict_front_matter_parsing: false
