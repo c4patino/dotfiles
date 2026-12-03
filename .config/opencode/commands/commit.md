@@ -6,36 +6,25 @@ description: Commit staged changes, or stage all changes when nothing is staged
 
 Create a commit from the current worktree changes.
 
-**Input**: Optionally specify the commit type after `/commit`.
+**Input**: Optionally provide `/commit <type> <ticket> <reason>`. These are positional arguments; quote a multiword reason. Type and ticket are optional.
 
 ## Workflow
 
 1. **Stage changes**: Run `git diff --cached --quiet`. If no files are staged, run `git add .` to stage all modified and untracked files. If files are already staged, commit only those.
 
-2. **Analyze staged changes**: Run `git diff --cached` to inspect only the staged files. Determine the primary change type from the diff unless the user supplied a type.
+2. **Analyze staged changes**: Run `git diff --cached` to inspect only the staged files. Determine the primary change type from the diff unless an explicit type was provided in the invocation. Omit the scope unless the user or reliable context explicitly provides one; do not infer it from the changed files.
 
-3. **Generate and commit**: Write a subject in the format `<type>: <description>` that describes what changed, in imperative mood. Use lowercase for the entire subject, including the type and description, and keep it no longer than 80 characters. Include a body for `feat` and `fix` commits, with 2–3 normally capitalized sentences explaining why the change was made. Omit the body for `style` commits. For other types, use judgment and include a body when it makes sense. When there is a body, manually insert line breaks so each line is no longer than 80 characters; `git commit` does not wrap it for you. Commit with the subject and body (for example, `git commit -m "<subject>" -m "<body>"`) immediately without asking for confirmation.
+3. **Generate and commit**: Load the `commit` skill and follow its message format, ticket rules, and behavior. Apply any invocation type and ticket shown below. When ticket details are accessible, inspect them for the motivation behind the change. Follow the rationale section below when deciding whether to include a body. Commit without confirmation.
 
 4. **Report**: Display the commit hash and summary. Do not push.
 
-## Commit Type Reference
+---
 
-| Type     | When to use                                             |
-| -------- | ------------------------------------------------------- |
-| feat     | A new feature                                           |
-| fix      | A bug fix                                               |
-| docs     | Documentation changes                                   |
-| style    | Formatting, whitespace (no code logic change)           |
-| refactor | Code change that neither fixes a bug nor adds a feature |
-| perf     | Performance improvement                                 |
-| test     | Adding or updating tests                                |
-| chore    | Maintenance, tooling, dependencies, config              |
-| wip      | Work in progress (not ready for review)                 |
+### Invocation details
 
-## Behavior
+Type override: $1
+Ticket: $2
 
-- Do not run build, check, lint, or test commands.
-- Auto-stage all changes if nothing is staged; respect existing staged files otherwise.
-- If the user supplies a type after `/commit`, use it as the commit type rather than inferring one from the diff.
-- Generate the commit message and commit without confirmation.
-- Only commit - never push.
+### User-provided rationale (optional)
+
+$3
