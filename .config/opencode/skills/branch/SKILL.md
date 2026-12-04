@@ -35,13 +35,13 @@ If the user names a type, use it instead of inferring one.
 
 Branches created by an AI coding agent get the agent as the first level, then the type:
 
-| Agent   | Prefix    |
-| ------- | --------- |
-| Any     | `ai/`     |
-| Claude  | `claude/` |
-| Codex   | `codex/`  |
-| Copilot | `copilot/`|
-| Cursor  | `cursor/` |
+| Agent   | Prefix     |
+| ------- | ---------- |
+| Any     | `ai/`      |
+| Claude  | `claude/`  |
+| Codex   | `codex/`   |
+| Copilot | `copilot/` |
+| Cursor  | `cursor/`  |
 
 - Use `ai/` when the agent has no dedicated prefix.
 - Use an agent prefix only when the user asks for it or the repo's conventions call for it. Otherwise use the plain `<type>/...` form.
@@ -64,27 +64,27 @@ Branches created by an AI coding agent get the agent as the first level, then th
 
 ## Examples
 
-| Branch                                  | Valid | Why                                  |
-| --------------------------------------- | ----- | ------------------------------------ |
-| `feat/add-login-page`                   | yes   | New feature, no ticket               |
-| `feat/proj-123-add-login-page`          | yes   | New feature with ticket              |
-| `fix/ado-1234-header-bug`               | yes   | Bug fix with ticket                  |
-| `hotfix/security-patch`                 | yes   | Urgent fix                           |
-| `release/v1.2.0`                        | yes   | Release with version                 |
-| `chore/update-dependencies`             | yes   | Non-code task                        |
-| `claude/feat/add-login-page`            | yes   | Claude agent branch                  |
-| `copilot/fix/proj-123-header-bug`       | yes   | Copilot agent branch with ticket     |
-| `feature/add-login-page`                | no    | Use `feat`                           |
-| `bugfix/header-bug`                     | no    | Use `fix`                            |
-| `claude/add-login-page`                 | no    | Agent branch missing its type        |
-| `feat/PROJ-123-add-login-page`          | no    | Uppercase ticket                     |
-| `feat/-add-login-page`                  | no    | Leading hyphen left by an empty ticket |
-| `feat/new--login`                       | no    | Consecutive hyphens                  |
-| `feat/new-login-`                       | no    | Trailing hyphen                      |
-| `release/v1.-2.0`                       | no    | Hyphen next to a dot                 |
-| `fix/header bug`                        | no    | Space                                |
-| `fix/header_bug`                        | no    | Underscore                           |
-| `unknown/some-task`                     | no    | Type not in the list                 |
+| Branch                            | Valid | Why                                    |
+| --------------------------------- | ----- | -------------------------------------- |
+| `feat/add-login-page`             | yes   | New feature, no ticket                 |
+| `feat/proj-123-add-login-page`    | yes   | New feature with ticket                |
+| `fix/ado-1234-header-bug`         | yes   | Bug fix with ticket                    |
+| `hotfix/security-patch`           | yes   | Urgent fix                             |
+| `release/v1.2.0`                  | yes   | Release with version                   |
+| `chore/update-dependencies`       | yes   | Non-code task                          |
+| `claude/feat/add-login-page`      | yes   | Claude agent branch                    |
+| `copilot/fix/proj-123-header-bug` | yes   | Copilot agent branch with ticket       |
+| `feature/add-login-page`          | no    | Use `feat`                             |
+| `bugfix/header-bug`               | no    | Use `fix`                              |
+| `claude/add-login-page`           | no    | Agent branch missing its type          |
+| `feat/PROJ-123-add-login-page`    | no    | Uppercase ticket                       |
+| `feat/-add-login-page`            | no    | Leading hyphen left by an empty ticket |
+| `feat/new--login`                 | no    | Consecutive hyphens                    |
+| `feat/new-login-`                 | no    | Trailing hyphen                        |
+| `release/v1.-2.0`                 | no    | Hyphen next to a dot                   |
+| `fix/header bug`                  | no    | Space                                  |
+| `fix/header_bug`                  | no    | Underscore                             |
+| `unknown/some-task`               | no    | Type not in the list                   |
 
 ## Validation
 
