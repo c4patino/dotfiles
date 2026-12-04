@@ -29,13 +29,39 @@
         "reasoningField": "reasoning"
       },
       "models": {
-        "qwen3-coder-next:q4_K_M": {
-          "name": "Qwen3 Coder Next",
+        "hf.co/ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M": {
+          "name": "Qwen4 35B",
           "limit": {
             "context": 65536
-          }
+          },
+          "variants": [
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            }
+          ]
         },
-        "qwen3.8:27b": {
+        "hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL": {
           "name": "Qwen3.8 27B",
           "limit": {
             "context": 65536
