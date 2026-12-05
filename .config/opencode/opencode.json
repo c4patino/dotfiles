@@ -137,11 +137,6 @@
     },
     {
       "action": "external_directory",
-      "resource": "/tmp/opencode/*",
-      "effect": "allow"
-    },
-    {
-      "action": "external_directory",
       "resource": "~/openspec/*",
       "effect": "allow"
     },
@@ -1336,6 +1331,17 @@
     {
       "action": "tool.use",
       "resource": "shell:rm -rf /",
+      "effect": "deny"
+    },
+    // keep-sorted end
+
+    // ================================================================================
+    // block secrets access tools
+    // ================================================================================
+    // keep-sorted start block=yes by_regex=['"resource": "([^"]+)"']
+    {
+      "action": "tool.use",
+      "resource": "shell:sops *",
       "effect": "deny"
     }
     // keep-sorted end
