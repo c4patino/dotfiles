@@ -1320,7 +1320,7 @@
     // keep-sorted end
 
     // ================================================================================
-    // block destructive root-removal commands
+    // block destructive or dangerous commands
     // ================================================================================
     // keep-sorted start block=yes by_regex=['"resource": "([^"]+)"']
     {
@@ -1333,12 +1333,11 @@
       "resource": "shell:rm -rf /",
       "effect": "deny"
     },
-    // keep-sorted end
-
-    // ================================================================================
-    // block secrets access tools
-    // ================================================================================
-    // keep-sorted start block=yes by_regex=['"resource": "([^"]+)"']
+    {
+      "action": "tool.use",
+      "resource": "shell:deploy *",
+      "effect": "deny"
+    },
     {
       "action": "tool.use",
       "resource": "shell:sops *",
