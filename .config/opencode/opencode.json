@@ -7,6 +7,9 @@
       "model": "ollama/qwen3.5:9b#none"
     }
   },
+  "experimental": {
+    "artifacts": true
+  },
   "mcp": {
     "servers": {
       "browse": {
