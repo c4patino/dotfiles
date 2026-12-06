@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "disable",
-  "model": "ollama/qwen3-coder-next:q4_K_M",
+  "model": "hf.co/ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M",
   "agents": {
     "title": {
       "model": "ollama/qwen3.5:9b#none"
@@ -14,7 +14,10 @@
     "servers": {
       "browse": {
         "type": "local",
-        "command": ["browse", "mcp"],
+        "command": [
+          "browse",
+          "mcp"
+        ],
         "disabled": true,
         "pool": true,
         "environment": {
@@ -34,38 +37,6 @@
       "models": {
         "hf.co/ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M": {
           "name": "Qwen4 35B",
-          "limit": {
-            "context": 65536
-          },
-          "variants": [
-            {
-              "id": "none",
-              "body": {
-                "reasoning_effort": "none"
-              }
-            },
-            {
-              "id": "low",
-              "body": {
-                "reasoning_effort": "low"
-              }
-            },
-            {
-              "id": "medium",
-              "body": {
-                "reasoning_effort": "medium"
-              }
-            },
-            {
-              "id": "xhigh",
-              "body": {
-                "reasoning_effort": "xhigh"
-              }
-            }
-          ]
-        },
-        "hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL": {
-          "name": "Qwen3.8 27B",
           "limit": {
             "context": 65536
           },
@@ -124,7 +95,11 @@
     // restrict access to external directories
     // ================================================================================
     // keep-sorted start block=yes by_regex=['"resource": "([^"]+)"']
-    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
     {
       "action": "external_directory",
       "resource": "/nix/store/*",
@@ -141,7 +116,6 @@
       "effect": "allow"
     },
     // keep-sorted end
-
     // ================================================================================
     // deny reading and editing secrets and sensitive paths
     // ================================================================================
@@ -622,7 +596,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // allow reading and editing environment templates
     // ================================================================================
@@ -688,7 +661,6 @@
       "effect": "allow"
     },
     // keep-sorted end
-
     // ================================================================================
     // ask before editing OpenCode's own configuration
     // ================================================================================
@@ -811,7 +783,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // block power, boot, and firmware changes
     // ================================================================================
@@ -942,7 +913,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // block disk and filesystem changes
     // ================================================================================
@@ -1103,7 +1073,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // block kernel module and runtime tuning
     // ================================================================================
@@ -1144,7 +1113,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // block network and firewall configuration changes
     // allow read-only network and firewall inspection
@@ -1281,7 +1249,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // block privileged containers and isolation tools
     // ================================================================================
@@ -1302,7 +1269,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // block scheduled and persistent execution
     // ================================================================================
@@ -1318,7 +1284,6 @@
       "effect": "deny"
     },
     // keep-sorted end
-
     // ================================================================================
     // block destructive or dangerous commands
     // ================================================================================
