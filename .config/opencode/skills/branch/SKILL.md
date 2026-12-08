@@ -9,11 +9,13 @@ Name branches in this format:
 <type>/<ticket>-<description>
 ```
 
-Agent branches add one level in front:
+Branches an agent creates for new work add `ai/` in front:
 
 ```
-<agent>/<type>/<ticket>-<description>
+ai/<type>/<ticket>-<description>
 ```
+
+Branches that were already in progress when the agent started (inherited branches) keep their existing name and get no `ai/` prefix.
 
 Trunk branches (`main`, `master`, `develop`) take no prefix and are never renamed.
 
@@ -33,18 +35,14 @@ If the user names a type, use it instead of inferring one.
 
 ## Agent branches
 
-Branches created by an AI coding agent get the agent as the first level, then the type:
+Every branch an AI coding agent creates for new work starts with `ai/`, then the type:
 
-| Agent   | Prefix     |
-| ------- | ---------- |
-| Any     | `ai/`      |
-| Claude  | `claude/`  |
-| Codex   | `codex/`   |
-| Copilot | `copilot/` |
-| Cursor  | `cursor/`  |
+```
+ai/feat/add-login-page
+```
 
-- Use `ai/` when the agent has no dedicated prefix.
-- Use an agent prefix only when the user asks for it or the repo's conventions call for it. Otherwise use the plain `<type>/...` form.
+- Always use `ai/`, whatever the agent. Do not use agent-specific prefixes such as `claude/` or `copilot/`.
+- Do not add `ai/` to a branch that was already in progress. Keep its name.
 
 ## Ticket
 
@@ -72,11 +70,12 @@ Branches created by an AI coding agent get the agent as the first level, then th
 | `hotfix/security-patch`           | yes   | Urgent fix                             |
 | `release/v1.2.0`                  | yes   | Release with version                   |
 | `chore/update-dependencies`       | yes   | Non-code task                          |
-| `claude/feat/add-login-page`      | yes   | Claude agent branch                    |
-| `copilot/fix/proj-123-header-bug` | yes   | Copilot agent branch with ticket       |
+| `ai/feat/add-login-page`          | yes   | Agent branch                           |
+| `ai/fix/proj-123-header-bug`      | yes   | Agent branch with ticket               |
 | `feature/add-login-page`          | no    | Use `feat`                             |
 | `bugfix/header-bug`               | no    | Use `fix`                              |
-| `claude/add-login-page`           | no    | Agent branch missing its type          |
+| `ai/add-login-page`               | no    | Agent branch missing its type          |
+| `claude/feat/add-login-page`      | no    | Agent-specific prefix, use `ai/`       |
 | `feat/PROJ-123-add-login-page`    | no    | Uppercase ticket                       |
 | `feat/-add-login-page`            | no    | Leading hyphen left by an empty ticket |
 | `feat/new--login`                 | no    | Consecutive hyphens                    |
@@ -91,14 +90,15 @@ Branches created by an AI coding agent get the agent as the first level, then th
 Check a proposed name against this regex before creating the branch:
 
 ```
-^(?:main|master|develop|(?:(?:feat|fix|hotfix|release|chore)|(?:ai|claude|codex|copilot|cursor)/(?:feat|fix|hotfix|release|chore))/[a-z0-9]+(?:\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)*)$
+^(?:main|master|develop|ai/(?:feat|fix|hotfix|release|chore)/[a-z0-9]+(?:\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)*)$
 ```
 
-Note that this regex is not the upstream Conventional Branch spec. It has no `feature`/`bugfix` types and adds the agent level.
+Note that this regex is not the upstream Conventional Branch spec. It has no `feature`/`bugfix` types and requires the `ai/` level on new agent branches.
 
 ## Behavior
 
 - When the user asks for a branch without a name, derive one from the task: pick the type, then a short lowercase description. Add the ticket only if one is known.
 - If the user gives a name that does not conform, fix it to the nearest valid form and say what changed. Ask first if the change would alter a meaning the user chose.
 - Create the branch with `git switch -c <name>` (or `git checkout -b <name>` if the repo uses it). Do not push unless asked.
+- If a branch is already in progress for the task, work on it. Do not create a new `ai/` branch for it.
 - Do not rename existing branches unless the user asks.
