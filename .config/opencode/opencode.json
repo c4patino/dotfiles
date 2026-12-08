@@ -671,14 +671,19 @@
     // ================================================================================
     // keep-sorted start block=yes by_regex=['"resource": "([^"]+)"']
     {
-      "action": "read",
-      "resource": "~/.config/opencode/skills/*/references/*.md",
-      "effect": "allow"
-    },
-    {
       "action": "edit",
       "resource": "*.config/opencode*",
       "effect": "ask"
+    },
+    {
+      "action": "glob",
+      "resource": "~/.config/opencode/skills/**",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "~/.config/opencode/skills/**",
+      "effect": "allow"
     }
     // keep-sorted end
   ],
@@ -1307,17 +1312,17 @@
     // keep-sorted start block=yes by_regex=['"resource": "([^"]+)"']
     {
       "action": "tool.use",
+      "resource": "shell:deploy *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
       "resource": "shell:rm -rf --no-preserve-root *",
       "effect": "deny"
     },
     {
       "action": "tool.use",
       "resource": "shell:rm -rf /",
-      "effect": "deny"
-    },
-    {
-      "action": "tool.use",
-      "resource": "shell:deploy *",
       "effect": "deny"
     },
     {
