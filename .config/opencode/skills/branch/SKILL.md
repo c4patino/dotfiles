@@ -1,6 +1,11 @@
 ---
 name: branch
-description: Git branch naming conventions. Use whenever creating a git branch, including when the user asks to create, name, or switch to a new branch, or when starting work that needs one. Covers the <type>/<ticket>-<description> format, the allowed types, AI agent branches, description rules, and ticket references.
+description: >
+  Git branch naming conventions. Use whenever creating a git branch, including
+  when the user asks to create, name, or switch to a new branch, or when
+  starting work that needs one. Covers the <type>/<ticket>-<description>
+  format, the allowed types, AI agent branches, description rules, and ticket
+  references.
 ---
 
 Name branches in this format:
@@ -62,28 +67,28 @@ ai/feat/add-login-page
 
 ## Examples
 
-| Branch                            | Valid | Why                                    |
-| --------------------------------- | ----- | -------------------------------------- |
-| `feat/add-login-page`             | yes   | New feature, no ticket                 |
-| `feat/proj-123-add-login-page`    | yes   | New feature with ticket                |
-| `fix/ado-1234-header-bug`         | yes   | Bug fix with ticket                    |
-| `hotfix/security-patch`           | yes   | Urgent fix                             |
-| `release/v1.2.0`                  | yes   | Release with version                   |
-| `chore/update-dependencies`       | yes   | Non-code task                          |
-| `ai/feat/add-login-page`          | yes   | Agent branch                           |
-| `ai/fix/proj-123-header-bug`      | yes   | Agent branch with ticket               |
-| `feature/add-login-page`          | no    | Use `feat`                             |
-| `bugfix/header-bug`               | no    | Use `fix`                              |
-| `ai/add-login-page`               | no    | Agent branch missing its type          |
-| `claude/feat/add-login-page`      | no    | Agent-specific prefix, use `ai/`       |
-| `feat/PROJ-123-add-login-page`    | no    | Uppercase ticket                       |
-| `feat/-add-login-page`            | no    | Leading hyphen left by an empty ticket |
-| `feat/new--login`                 | no    | Consecutive hyphens                    |
-| `feat/new-login-`                 | no    | Trailing hyphen                        |
-| `release/v1.-2.0`                 | no    | Hyphen next to a dot                   |
-| `fix/header bug`                  | no    | Space                                  |
-| `fix/header_bug`                  | no    | Underscore                             |
-| `unknown/some-task`               | no    | Type not in the list                   |
+| Branch                         | Valid | Why                                    |
+| ------------------------------ | ----- | -------------------------------------- |
+| `feat/add-login-page`          | yes   | New feature, no ticket                 |
+| `feat/proj-123-add-login-page` | yes   | New feature with ticket                |
+| `fix/ado-1234-header-bug`      | yes   | Bug fix with ticket                    |
+| `hotfix/security-patch`        | yes   | Urgent fix                             |
+| `release/v1.2.0`               | yes   | Release with version                   |
+| `chore/update-dependencies`    | yes   | Non-code task                          |
+| `ai/feat/add-login-page`       | yes   | Agent branch                           |
+| `ai/fix/proj-123-header-bug`   | yes   | Agent branch with ticket               |
+| `feature/add-login-page`       | no    | Use `feat`                             |
+| `bugfix/header-bug`            | no    | Use `fix`                              |
+| `ai/add-login-page`            | no    | Agent branch missing its type          |
+| `claude/feat/add-login-page`   | no    | Agent-specific prefix, use `ai/`       |
+| `feat/PROJ-123-add-login-page` | no    | Uppercase ticket                       |
+| `feat/-add-login-page`         | no    | Leading hyphen left by an empty ticket |
+| `feat/new--login`              | no    | Consecutive hyphens                    |
+| `feat/new-login-`              | no    | Trailing hyphen                        |
+| `release/v1.-2.0`              | no    | Hyphen next to a dot                   |
+| `fix/header bug`               | no    | Space                                  |
+| `fix/header_bug`               | no    | Underscore                             |
+| `unknown/some-task`            | no    | Type not in the list                   |
 
 ## Validation
 

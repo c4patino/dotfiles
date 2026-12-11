@@ -1,6 +1,10 @@
 ---
 name: commit
-description: Git commit message conventions. Use whenever creating a git commit, including when the user asks to commit, when finishing a change, or when the /commit command is run. Covers the subject format, commit types, scope, body wrapping, breaking changes, and footers such as ticket references.
+description: >
+  Git commit message conventions. Use whenever creating a git commit, including
+  when the user asks to commit, when finishing a change, or when the /commit
+  command is run. Covers the subject format, commit types, scope, body
+  wrapping, breaking changes, and footers such as ticket references.
 ---
 
 Write commit messages in this format:

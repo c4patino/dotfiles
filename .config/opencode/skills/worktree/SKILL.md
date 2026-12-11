@@ -1,6 +1,14 @@
 ---
 name: worktree
-description: Create, enter, and remove git worktrees in the ~/Programming/.worktrees/<repo>/<name> layout, where <name> is the branch without its type prefix. Use whenever the user asks for a worktree or a separate checkout of a branch, or wants to work on a branch without disturbing the current one. Copies untracked devenv files (devenv.nix, devenv.lock, devenv.yaml, .envrc) so the dev environment works in the new worktree, copies untracked openspec/ when it exists, and copies untracked .agents/skills when it exists.
+description: >
+  Create, enter, and remove git worktrees in the
+  ~/Programming/.worktrees/<repo>/<name> layout, where <name> is the branch
+  without its type prefix. Use whenever the user asks for a worktree or a
+  separate checkout of a branch, or wants to work on a branch without
+  disturbing the current one. Copies untracked devenv files (devenv.nix,
+  devenv.lock, devenv.yaml, .envrc) so the dev environment works in the new
+  worktree, copies untracked openspec/ when it exists, and copies untracked
+  .agents/skills when it exists.
 ---
 
 # Worktree

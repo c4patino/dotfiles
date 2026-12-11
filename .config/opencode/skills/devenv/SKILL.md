@@ -1,6 +1,11 @@
 ---
 name: devenv
-description: Run commands, tasks, tests, and services inside devenv projects, and troubleshoot environments that are missing, stale, or not activating. Use when a repo has devenv.nix, devenv.yaml, or an .envrc with `use devenv`, when a command needs the project's tools, when adding a package to a devenv project, or when devenv shell, direnv, or a worktree environment fails.
+description: >
+  Run commands, tasks, tests, and services inside devenv projects, and
+  troubleshoot environments that are missing, stale, or not activating. Use
+  when a repo has devenv.nix, devenv.yaml, or an .envrc with `use devenv`, when
+  a command needs the project's tools, when adding a package to a devenv
+  project, or when devenv shell, direnv, or a worktree environment fails.
 ---
 
 # devenv

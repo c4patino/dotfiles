@@ -1,6 +1,11 @@
 ---
 name: pr
-description: Pull request title and description conventions. Use whenever creating or updating a pull request, including when the user asks to open a PR, when finishing a change, or when the /pr command is run. Covers repo-specific PR templates and instructions that override these defaults, the title format, summary and body, ticket references, and draft behavior.
+description: >
+  Pull request title and description conventions. Use whenever creating or
+  updating a pull request, including when the user asks to open a PR, when
+  finishing a change, or when the /pr command is run. Covers repo-specific PR
+  templates and instructions that override these defaults, the title format,
+  summary and body, ticket references, and draft behavior.
 ---
 
 Write pull requests in this format unless the repo defines its own (see Repo guidance):
