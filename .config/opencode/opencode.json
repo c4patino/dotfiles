@@ -109,6 +109,11 @@
     },
     {
       "action": "external_directory",
+      "resource": "~/.config/opencode/skills/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
       "resource": "~/.config/opencode/skills/*/references/**",
       "effect": "allow"
     },
