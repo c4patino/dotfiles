@@ -57,9 +57,21 @@
               }
             },
             {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
               "id": "xhigh",
               "body": {
                 "reasoning_effort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
               }
             }
           ]
