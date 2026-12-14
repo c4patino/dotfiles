@@ -121,12 +121,12 @@
     },
     {
       "action": "external_directory",
-      "resource": "~/.config/opencode/skills/*",
+      "resource": "~/.agents/skills/*",
       "effect": "allow"
     },
     {
       "action": "external_directory",
-      "resource": "~/.config/opencode/skills/*/references/**",
+      "resource": "~/.config/opencode/skills/*",
       "effect": "allow"
     },
     {
