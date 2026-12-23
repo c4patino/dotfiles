@@ -116,6 +116,11 @@
     },
     {
       "action": "external_directory",
+      "resource": "/tmp/claude-1000/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
       "resource": "/tmp/opencode",
       "effect": "allow"
     },
