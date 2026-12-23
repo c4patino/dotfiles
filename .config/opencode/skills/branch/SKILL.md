@@ -3,8 +3,8 @@ name: branch
 description: >
   Git branch naming conventions. Use whenever creating a git branch, including
   when the user asks to create, name, or switch to a new branch, or when
-  starting work that needs one. Covers the <type>/<ticket>-<description>
-  format, the allowed types, AI agent branches, description rules, and ticket
+  starting work that needs one. Covers the type/ticket-description format,
+  the allowed types, AI agent branches, description rules, and ticket
   references.
 ---
 
@@ -95,10 +95,12 @@ ai/feat/add-login-page
 Check a proposed name against this regex before creating the branch:
 
 ```
-^(?:main|master|develop|ai/(?:feat|fix|hotfix|release|chore)/[a-z0-9]+(?:\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)*)$
+^(?:main|master|develop|(?:ai/)?(?:feat|fix|hotfix|release|chore)/[a-z0-9]+(?:\.[a-z0-9]+)*(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)*)$
 ```
 
-Note that this regex is not the upstream Conventional Branch spec. It has no `feature`/`bugfix` types and requires the `ai/` level on new agent branches.
+The regex accepts trunk branches, human branches (`<type>/...`), and agent branches (`ai/<type>/...`), so it also works for checking an existing branch. It cannot tell who created a branch. A branch you create for new work must still start with `ai/`, even though the regex would pass it without one.
+
+This regex is not the upstream Conventional Branch spec. It has no `feature`/`bugfix` types.
 
 ## Behavior
 
