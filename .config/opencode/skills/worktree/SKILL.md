@@ -2,8 +2,8 @@
 name: worktree
 description: >
   Create, enter, and remove git worktrees in the
-  ~/Programming/.worktrees/<repo>/<name> layout, where <name> is the branch
-  without its type prefix. Use whenever the user asks for a worktree or a
+  ~/Programming/.worktrees/REPO/NAME layout, where NAME is the branch without
+  its ai/ and type prefixes. Use whenever the user asks for a worktree or a
   separate checkout of a branch, or wants to work on a branch without
   disturbing the current one. Copies untracked devenv files (devenv.nix,
   devenv.lock, devenv.yaml, .envrc) so the dev environment works in the new
@@ -16,10 +16,10 @@ description: >
 Worktrees live at:
 
 ```
-~/Programming/.worktrees/<repo>/<branch>
+~/Programming/.worktrees/<repo>/<name>
 ```
 
-`<repo>` is the name of the main checkout, not the current directory. `<branch>` keeps its slashes, so `feat/proj-123-login` becomes nested directories. That is intended.
+`<repo>` is the name of the main checkout, not the current directory. `<name>` is the branch with its `ai/` and `<type>/` prefixes stripped, so `ai/feat/proj-123-login` and `feat/proj-123-login` both become `proj-123-login`. The directory is flat. The branch itself keeps its full name.
 
 ## Do not use `worktree_create`
 
@@ -34,13 +34,15 @@ The `worktree_create` tool ignores this layout and does not copy devenv files. U
    repo="$(basename "$main")"
    ```
 
-2. Name the branch with the `branch` skill, then set the destination:
+2. Name the branch with the `branch` skill, then strip its prefixes to get the destination:
 
    ```sh
-   dest="$HOME/Programming/.worktrees/$repo/$branch"
+   name="${branch#ai/}"
+   name="${name#*/}"
+   dest="$HOME/Programming/.worktrees/$repo/$name"
    ```
 
-   Stop if `$dest` already exists.
+   Stop if `$dest` already exists. Two branches that differ only in type, such as `feat/login` and `fix/login`, map to the same directory. Tell the user about the collision instead of picking another path.
 
 3. Create the worktree from the main checkout:
    - New branch: `git -C "$main" worktree add -b "$branch" "$dest" [<start-point>]`
