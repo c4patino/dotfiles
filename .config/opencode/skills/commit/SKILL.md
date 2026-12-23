@@ -54,9 +54,10 @@ Write commit messages in this format:
 
 ## Breaking changes
 
-- A breaking change MUST include both of these, and only breaking changes use them:
-  - A `!` before the colon in the subject: `feat(api)!: ...`.
-  - A `BREAKING CHANGE: <what broke>` footer that describes what broke for consumers, for example `BREAKING CHANGE: the config key "extends" is now required`.
+- Mark a breaking change with both of these, because they do different jobs:
+  - A `!` before the colon in the subject: `feat(api)!: ...`. It flags the break where people scan, in `git log --oneline` and in PR titles built from the subject.
+  - A `BREAKING CHANGE: <what broke>` footer that describes what broke for consumers, for example `BREAKING CHANGE: the config key "extends" is now required`. The subject has no room to say what consumers must change, and the footer does.
+- Use neither marker on a change that isn't breaking. Conventional Commits tooling reads them to bump the major version and write changelog warnings, so a false marker causes a needless major release and alarms consumers.
 - Mark a change as breaking only when the user says so. Do not infer it from the diff.
 
 ## Types

@@ -27,10 +27,14 @@ The `worktree_create` tool ignores this layout and does not copy devenv files. U
 
 ## Creating a worktree
 
-1. Find the main checkout and repo name. This works from the main checkout or from inside an existing worktree:
+1. Find the main checkout and repo name. The session may not start inside the repo. It often starts in `~/Programming`, which is not a repository. So set `src` to a path inside the repo before anything else:
+   - If the current directory is inside the repo, use `.`.
+   - Otherwise, use the repo the user names, usually `~/Programming/<repo>`. If you can't tell which repo they mean, ask.
+
+   Then resolve the main checkout from `src`. This works whether `src` is the main checkout or one of its worktrees:
 
    ```sh
-   main="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+   main="$(dirname "$(git -C "$src" rev-parse --path-format=absolute --git-common-dir)")"
    repo="$(basename "$main")"
    ```
 
@@ -85,13 +89,15 @@ The `worktree_create` tool ignores this layout and does not copy devenv files. U
 
    If this fails, use the `devenv` skill to troubleshoot.
 
-7. If the work will continue in the worktree, and there is only a single worktree, move the session there with `opencode.session.move`, passing `directory: "$dest"`. Finish steps 4 to 6 first, because the move takes effect at the next safe boundary.
+7. Move the session into the new worktree with `opencode.session.move`, passing `directory: "$dest"`, only when it is the one worktree this session is working in and the work will continue there. Finish steps 4 to 6 first, because the move takes effect at the next safe boundary.
+
+   Do not move the session if it is actively working in more than one worktree, whether you just created them or they already existed, for example one per subagent for parallel work. A session lives in one directory, so moving it to one worktree would make paths in the others easy to get wrong. Stay where you are, work in each worktree by its absolute path, and give each worktree's path to the agent that works in it.
 
 8. Report the path, the branch, which devenv files, `openspec/`, and `.agents/skills` were copied, and which were skipped because they were tracked or missing.
 
 ## Removing a worktree
 
-Run this from the main checkout:
+Resolve `$main` as in step 1, using the worktree's own path as `src`. Then run the removal against the main checkout, from any directory:
 
 ```sh
 git -C "$main" worktree remove "$dest"
