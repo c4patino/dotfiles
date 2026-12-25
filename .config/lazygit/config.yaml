@@ -3,6 +3,9 @@
 git:
   overrideGpg: true
 
+update:
+  method: never
+
 gui:
   nerdFontsVersion: "3"
   theme:
